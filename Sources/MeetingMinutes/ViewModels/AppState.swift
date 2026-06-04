@@ -76,7 +76,7 @@ class AppState: ObservableObject {
             meetings[index].transcript = transcript
             meetings[index].keywords = nlpService.extractKeywords(from: transcript)
             meetings[index].todoItems = nlpService.extractTodoItems(from: transcript)
-            meetings[index].duration = speechService.getAudioDuration(url: audioURL)
+            meetings[index].duration = await speechService.getAudioDuration(url: audioURL)
             
             selectedMeeting = meetings[index]
             saveData()

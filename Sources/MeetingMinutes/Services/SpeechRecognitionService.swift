@@ -33,6 +33,7 @@ actor SpeechRecognitionService {
         
         return try await withCheckedThrowingContinuation { continuation in
             var lastTranscript = ""
+            let duration = self.getAudioDuration(url: url)
             
             recognizer.recognitionTask(with: request) { result, error in
                 if let error = error {
@@ -42,7 +43,8 @@ actor SpeechRecognitionService {
                 
                 if let result = result {
                     lastTranscript = result.bestTranscription.formattedString
-                    progressHandler(result.bestTranscription.segments.last?.timestamp ?? 0 / max(1, self.getAudioDuration(url: url)))
+                    let progress = (result.bestTranscription.segments.last?.timestamp ?? 0) / max(1, duration)
+                    progressHandler(min(progress, 1.0))
                     
                     if result.isFinal {
                         continuation.resume(returning: lastTranscript)
@@ -52,7 +54,7 @@ actor SpeechRecognitionService {
         }
     }
     
-    func getAudioDuration(url: URL) -> TimeInterval {
+    nonisolated func getAudioDuration(url: URL) -> TimeInterval {
         let asset = AVURLAsset(url: url)
         return CMTimeGetSeconds(asset.duration)
     }
