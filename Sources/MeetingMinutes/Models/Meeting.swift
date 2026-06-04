@@ -1,6 +1,6 @@
 import Foundation
 
-struct Meeting: Identifiable, Codable {
+struct Meeting: Identifiable, Codable, Hashable {
     let id: UUID
     var title: String
     var date: Date
@@ -26,7 +26,7 @@ struct Meeting: Identifiable, Codable {
     }
 }
 
-struct TodoItem: Identifiable, Codable {
+struct TodoItem: Identifiable, Codable, Hashable {
     let id: UUID
     var content: String
     var isCompleted: Bool
@@ -42,7 +42,7 @@ struct TodoItem: Identifiable, Codable {
     }
 }
 
-struct Project: Identifiable, Codable {
+struct Project: Identifiable, Codable, Hashable {
     let id: UUID
     var name: String
     var description: String
