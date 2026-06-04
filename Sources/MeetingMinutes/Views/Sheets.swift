@@ -249,7 +249,8 @@ struct ExportSheet: View {
     
     private func exportMarkdown() {
         let savePanel = NSSavePanel()
-        savePanel.allowedContentTypes = [UTType.markdown, UTType.plainText]
+        let markdownType = UTType(filenameExtension: "md") ?? .plainText
+        savePanel.allowedContentTypes = [markdownType, .plainText]
         savePanel.nameFieldStringValue = "\(fileName).md"
         
         if savePanel.runModal() == .OK, let url = savePanel.url {
